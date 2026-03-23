@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топ казино Узбекистана | Бонусы UZS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f2f5;
+            padding: 30px 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+        }
+
+        .casino-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+
+        .casino-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 160px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f1f5f9;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .stars {
+            min-width: 100px;
+        }
+
+        .stars span {
+            color: #fbbf24;
+            font-size: 0.9rem;
+        }
+
+        .rating-text {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        /* Блок с бонусом и промокодом */
+        .bonus-wrapper {
+            min-width: 190px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bonus-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+            white-space: nowrap;
+            margin-bottom: 8px;
+        }
+
+        .promo-code {
+            background: #fbbf24;
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        .play-btn {
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .play-btn:hover {
+            background: #059669;
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 320px;
+            width: 85%;
+            text-align: center;
+        }
+
+        .modal-logo {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 12px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-bonus {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #f59e0b;
+            margin: 12px 0;
+        }
+
+        .modal-promo {
+            background: #fbbf24;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .modal-desc {
+            font-size: 0.8rem;
+            color: #475569;
+            margin: 10px 0;
+        }
+
+        .modal-link {
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        @media (max-width: 750px) {
+            .casino-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .info {
+                justify-content: center;
+            }
+            .stars {
+                text-align: center;
+            }
+            .play-btn {
+                width: 100%;
+            }
+            .bonus-wrapper {
+                width: 100%;
+            }
+            .bonus-btn {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏆 Топ казино Узбекистана</h1>
+    <div class="sub">Бонусы в UZS | Промокоды для максимальных бонусов</div>
+    <div id="casinoList"></div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div id="modalLogo" class="modal-logo"></div>
+        <h3 id="modalName"></h3>
+        <div id="modalStars" style="color:#fbbf24; margin:5px 0"></div>
+        <div id="modalBonus" class="modal-bonus"></div>
+        <div id="modalPromo" class="modal-promo"></div>
+        <div id="modalDesc" class="modal-desc"></div>
+        <a href="#" id="modalLink" class="modal-link" target="_blank">🎁 Активировать промокод</a>
+        <br>
+        <button class="close-modal" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    const casinos = [
+        { 
+            name: "DBbet", 
+            rating: 5.0, 
+            bonus: "12 000 000 UZS + 250 FS", 
+            promo: "MEG",
+            desc: "8000+ игр, поддержка узбекского, быстрые выплаты", 
+            url: "https://refpa96317.com/L?tag=d_3620192m_11213c_&site=3620192&ad=11213",
+            logo: "https://db-bet-uz1.com/wp-content/uploads/2024/11/dbbet.jpg"
+        },
+        { 
+            name: "Mostbet", 
+            rating: 4.9, 
+            bonus: "~9 500 000 UZS + 250 FS", 
+            promo: "MEG",
+            desc: "6000+ слотов, live-казино, лицензия Curaçao", 
+            url: "https://klnumymb.com/k1mU",
+            logo: "https://www.airbag-moto.net/wp-content/uploads/2025/08/clipboard-image-1756323875.png"
+        },
+        { 
+            name: "BetJam", 
+            rating: 4.7, 
+            bonus: "5 000 000 UZS + 150 FS", 
+            promo: "MEG",
+            desc: "Турниры, кешбэк 15%, быстрая регистрация", 
+            url: "https://refpa5124.com/L?tag=d_4147077m_97140c_&site=4147077&ad=97140",
+            logo: "https://betjam.com/genfiles/cms/325-958/desktop/media_asset/5297d239032fec6e237268f38abbbede.svg"
+        },
+        { 
+            name: "UltraPari", 
+            rating: 4.6, 
+            bonus: "6 500 000 UZS + 200 FS", 
+            promo: "MEG",
+            desc: "Программа лояльности, ежедневные фриспины", 
+            url: "https://refpa42156.com/L?tag=d_4617859m_118408c_&site=4617859&ad=118408",
+            logo: "https://www.correctcasinos.com/wp-content/uploads/2025/05/Ultrapari-Casino.jpg"
+        },
+        { 
+            name: "LuckyPari", 
+            rating: 4.5, 
+            bonus: "4 500 000 UZS + 100 FS", 
+            promo: "MEG",
+            desc: "Live-игры, быстрые выплаты, поддержка UZS", 
+            url: "https://refpa02730.com/L?tag=d_4553744m_100788c_&site=4553744&ad=100788",
+            logo: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgw-Oy9h08Nd2peOoHjJDX_rlvKSXVR3sqi7Nyddmc3WkQy2f9eqBe9mNP910dfgSx_h6HKTfotFrLUvBnCl0D7B3rTPWT_KDccJX9Rw1jQo_v9eORBnCP3l2bnGqgqWXyBKV72Dr0E1p9J5Wo_-euaW4M4Vbm37Fu8_RDgBLQab9HAFTOJkCkR4dDVLE/w1600-h1600-p-k-no-nu/1000069656.jpg"
+        },
+        { 
+            name: "Melbet", 
+            rating: 4.8, 
+            bonus: "~4 000 000 UZS + 250 FS", 
+            promo: "MEGBONUS",
+            desc: "4500+ слотов, кешбэк, узбекский язык", 
+            url: "https://refpa74905.com/L?tag=s_5121803m_1107c_&site=5121803&ad=1107",
+            logo: "https://thoitietbinhphuoc.net/wp-content/uploads/2025/07/MelBet-2.jpg"
+        }
+    ];
+
+    function getStars(r) {
+        let s = '';
+        for (let i = 0; i < Math.floor(r); i++) s += '★';
+        if (r % 1 >= 0.5) s += '½';
+        for (let i = 0; i < 5 - Math.ceil(r); i++) s += '☆';
+        return s;
+    }
+
+    function openModal(c) {
+        document.getElementById('modalName').innerText = c.name;
+        document.getElementById('modalStars').innerHTML = getStars(c.rating) + ` (${c.rating}/5)`;
+        document.getElementById('modalBonus').innerText = c.bonus;
+        document.getElementById('modalPromo').innerHTML = `🎫 PROMO CODE: ${c.promo}`;
+        document.getElementById('modalDesc').innerText = c.desc;
+        document.getElementById('modalLink').href = c.url;
+        
+        const modalLogoDiv = document.getElementById('modalLogo');
+        modalLogoDiv.innerHTML = `<img src="${c.logo}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/70x70?text=${c.name.charAt(0)}'">`;
+        
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    window.onclick = function(e) {
+        if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    const container = document.getElementById('casinoList');
+    casinos.forEach((c, i) => {
+        const card = document.createElement('div');
+        card.className = 'casino-card';
+        card.innerHTML = `
+            <div class="info">
+                <div class="logo">
+                    <img src="${c.logo}" alt="${c.name}" onerror="this.src='https://via.placeholder.com/48x48?text=${c.name.charAt(0)}'">
+                </div>
+                <div class="name">${c.name}</div>
+            </div>
+            <div class="stars">
+                <span>${getStars(c.rating)}</span>
+                <div class="rating-text">${c.rating}/5</div>
+            </div>
+            <div class="bonus-wrapper">
+                <div class="bonus-btn">🎁 ${c.bonus}</div>
+                <div class="promo-code">🎫 PROMO CODE: ${c.promo}</div>
+            </div>
+            <a href="${c.url}" class="play-btn" target="_blank" rel="noopener">Играть →</a>
+        `;
+        card.addEventListener('click', (e) => {
+            if (!e.target.closest('.play-btn')) openModal(c);
+        });
+        container.appendChild(card);
+    });
+</script>
+</body>
+</html>
